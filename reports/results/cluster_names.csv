@@ -1,0 +1,3 @@
+cluster,name,rationale
+0,Pelanggan reguler — dominan Fresh & Frozen,"Rasio rata-rata belanja cluster terhadap rata-rata keseluruhan: Fresh 0.98x, Frozen 0.98x."
+1,Pelanggan bernilai sangat tinggi (outlier),"Rata-rata total belanja 169,160, lebih dari 2x median total belanja keseluruhan (27,492); hanya 6 pelanggan."

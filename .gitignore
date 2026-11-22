@@ -1,1 +1,13 @@
+# Environments
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Notebook
+.ipynb_checkpoints/
+
+# Docs — tidak di-commit/di-push
 docs/

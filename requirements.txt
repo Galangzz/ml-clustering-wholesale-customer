@@ -1,0 +1,19 @@
+# Analisis data
+pandas
+numpy
+scipy
+scikit-learn
+
+# Visualisasi
+matplotlib
+seaborn
+
+# Notebook
+jupyterlab
+ipykernel
+
+# Tabel Markdown untuk laporan
+tabulate
+
+# Ekspor laporan ke PDF (opsional)
+pypandoc-binary
