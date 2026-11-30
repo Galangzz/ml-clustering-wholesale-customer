@@ -46,10 +46,8 @@ clustering/
 ├── requirements.txt
 ├── reports/
 │   ├── figures/          # 20 PNG
-│   ├── results/          # tabel CSV/JSON
-│   ├── laporan.md
-│   └── laporan.pdf       # dihasilkan oleh sel terakhir notebook
-├── docs/                 # lokal, gitignored, tidak di-commit
+│   └── results/          # tabel CSV/JSON
+├── docs/                 # dokumentasi lokal
 ├── .gitignore
 ├── pyproject.toml
 └── README.md
@@ -59,7 +57,6 @@ clustering/
 
 - Python 3.14 (sesuai `pyproject.toml` dan spec; versi 3.11+ tidak diuji)
 - `pip`
-- Untuk ekspor PDF: binary [`typst`](https://typst.app/) di `PATH`
 
 ## Setup Manual
 
@@ -70,8 +67,8 @@ pip install -r requirements.txt
 ```
 
 Dependensi utama: pandas, numpy, scipy, scikit-learn, matplotlib, seaborn, JupyterLab,
-ipykernel, tabulate, dan pypandoc-binary. Versi di `requirements.txt` dipin ke environment yang
-dipakai untuk laporan akhir (Python 3.14.10).
+ipykernel, dan tabulate. Versi di `requirements.txt` dipin ke environment yang dipakai untuk
+analisis akhir (Python 3.14.10).
 
 ## Menjalankan Notebook
 
@@ -93,45 +90,9 @@ Alternatif: buka `main.ipynb` di VS Code dengan kernel `.venv`, lalu **Run All**
   dan `summary.json`.
 - `reports/figures/` — histogram, boxplot, heatmap korelasi, dendrogram, k-distance, PCA, dan
   figur perbandingan.
-- `reports/laporan.pdf` — laporan akhir bahasa Indonesia.
 
 Catatan artefak: `raw_kmeans_alternative_*` adalah K-Means pada varian `raw` untuk $k=3$ dan
-$k=4$, bukan alternatif `log1p`. Alternatif robust yang dibahas di laporan disimpan sebagai
-`robust_log1p_kmeans_*`.
-
-## Ekspor PDF
-
-Sel terakhir `main.ipynb` mengekspor `reports/laporan.md` menjadi `reports/laporan.pdf` dengan
-Pandoc + Typst:
-
-```python
-pypandoc.convert_file(
-    "reports/laporan.md",
-    "pdf",
-    outputfile="reports/laporan.pdf",
-    extra_args=[
-        "--pdf-engine=typst",
-        "--resource-path=reports",
-        "--toc",
-        "--toc-depth=1",
-        "-V", "papersize=a4",
-        "-V", "fontsize=10pt",
-    ],
-)
-```
-
-Jika `typst` tidak tersedia, sel hanya memberi pesan dan tidak menggagalkan Run All. Ekspor manual:
-
-```bash
-pandoc reports/laporan.md -o reports/laporan.pdf \
-  --pdf-engine=typst --resource-path=reports --toc --toc-depth=1
-```
-
-Fallback tanpa Typst:
-
-```bash
-pandoc reports/laporan.md -o reports/laporan.docx --resource-path=reports
-```
+$k=4$, bukan alternatif `log1p`. Alternatif robust disimpan sebagai `robust_log1p_kmeans_*`.
 
 ## Catatan Metodologis
 
@@ -140,7 +101,7 @@ pandoc reports/laporan.md -o reports/laporan.docx --resource-path=reports
 - Aturan pemilihan utama: silhouette tertinggi dengan `n_clusters >= 2`. Aturan ini memilih
   Agglomerative k=2 pada data `raw`.
 - Solusi tersebut memisahkan **6 pelanggan ekstrem** (434 vs 6), sehingga silhouette tinggi
-  (0.7925) tetapi segmennya tidak seimbang. Laporan membahas keterbatasan ini secara eksplisit.
+  (0.7925) tetapi segmennya tidak seimbang. Notebook membahas keterbatasan ini secara eksplisit.
 - Sebagai sensitivitas bisnis, notebook juga menjalankan **K-Means pada `log1p` dengan k=3**
   (145/212/83). Solusi ini silhouette-nya lebih rendah (0.2583), tetapi lebih seimbang,
   interpretable, dan lebih selaras dengan `Channel` (ARI 0.3456 vs 0.0226).

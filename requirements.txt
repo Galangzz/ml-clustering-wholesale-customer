@@ -14,6 +14,3 @@ ipykernel==7.4.0
 
 # Tabel Markdown untuk laporan
 tabulate==0.10.0
-
-# Ekspor laporan ke PDF (opsional)
-pypandoc-binary==1.17
