@@ -11,3 +11,7 @@ __pycache__/
 
 # Docs — tidak di-commit/di-push
 docs/
+
+# Laporan — tidak di-commit/di-push
+reports/laporan.md
+reports/laporan.pdf

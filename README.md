@@ -57,7 +57,7 @@ clustering/
 
 ## Prasyarat
 
-- Python 3.14 (disarankan; versi 3.11+ umumnya juga berjalan)
+- Python 3.14 (sesuai `pyproject.toml` dan spec; versi 3.11+ tidak diuji)
 - `pip`
 - Untuk ekspor PDF: binary [`typst`](https://typst.app/) di `PATH`
 
@@ -70,7 +70,8 @@ pip install -r requirements.txt
 ```
 
 Dependensi utama: pandas, numpy, scipy, scikit-learn, matplotlib, seaborn, JupyterLab,
-ipykernel, tabulate, dan pypandoc-binary.
+ipykernel, tabulate, dan pypandoc-binary. Versi di `requirements.txt` dipin ke environment yang
+dipakai untuk laporan akhir (Python 3.14.10).
 
 ## Menjalankan Notebook
 
@@ -94,6 +95,10 @@ Alternatif: buka `main.ipynb` di VS Code dengan kernel `.venv`, lalu **Run All**
   figur perbandingan.
 - `reports/laporan.pdf` — laporan akhir bahasa Indonesia.
 
+Catatan artefak: `raw_kmeans_alternative_*` adalah K-Means pada varian `raw` untuk $k=3$ dan
+$k=4$, bukan alternatif `log1p`. Alternatif robust yang dibahas di laporan disimpan sebagai
+`robust_log1p_kmeans_*`.
+
 ## Ekspor PDF
 
 Sel terakhir `main.ipynb` mengekspor `reports/laporan.md` menjadi `reports/laporan.pdf` dengan
@@ -104,7 +109,14 @@ pypandoc.convert_file(
     "reports/laporan.md",
     "pdf",
     outputfile="reports/laporan.pdf",
-    extra_args=["--pdf-engine=typst", "--resource-path=reports"],
+    extra_args=[
+        "--pdf-engine=typst",
+        "--resource-path=reports",
+        "--toc",
+        "--toc-depth=1",
+        "-V", "papersize=a4",
+        "-V", "fontsize=10pt",
+    ],
 )
 ```
 
@@ -112,7 +124,7 @@ Jika `typst` tidak tersedia, sel hanya memberi pesan dan tidak menggagalkan Run 
 
 ```bash
 pandoc reports/laporan.md -o reports/laporan.pdf \
-  --pdf-engine=typst --resource-path=reports
+  --pdf-engine=typst --resource-path=reports --toc --toc-depth=1
 ```
 
 Fallback tanpa Typst:

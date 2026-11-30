@@ -1,19 +1,19 @@
 # Analisis data
-pandas
-numpy
-scipy
-scikit-learn
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
 
 # Visualisasi
-matplotlib
-seaborn
+matplotlib==3.11.2
+seaborn==0.13.2
 
 # Notebook
-jupyterlab
-ipykernel
+jupyterlab==4.6.6
+ipykernel==7.4.0
 
 # Tabel Markdown untuk laporan
-tabulate
+tabulate==0.10.0
 
 # Ekspor laporan ke PDF (opsional)
-pypandoc-binary
+pypandoc-binary==1.17

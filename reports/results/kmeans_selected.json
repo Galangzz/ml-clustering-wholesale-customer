@@ -13,7 +13,7 @@
   "neighbors": [
     {
       "k": 3,
-      "inertia": 1608.4311488289445,
+      "inertia": 1608.4311488289443,
       "n_clusters": 3,
       "n_noise": 0,
       "noise_ratio": 0.0,

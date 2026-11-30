@@ -21,7 +21,7 @@
     "0": "Pelanggan reguler \u2014 dominan Fresh & Frozen",
     "1": "Pelanggan bernilai sangat tinggi (outlier)"
   },
-  "alternative_kmeans": [
+  "raw_kmeans_alternative": [
     {
       "k": 3,
       "n_clusters": 3,
@@ -41,7 +41,7 @@
       "calinski_harabasz": 145.8101114841731
     }
   ],
-  "robust_alternative": {
+  "robust_log1p_kmeans": {
     "algorithm": "K-Means",
     "variant": "log1p",
     "k": 3,
