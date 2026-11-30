@@ -1,0 +1,9 @@
+{
+  "selected_variant": "raw",
+  "mean_best_silhouette": 0.7030754749780879,
+  "variant_scores": {
+    "log1p": 0.27441190223868595,
+    "raw": 0.7030754749780879
+  },
+  "rule": "max mean best silhouette; tie < 0.02 -> log1p"
+}

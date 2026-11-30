@@ -1,0 +1,4 @@
+cluster,name,rationale
+0,Pelanggan grosir volume tinggi,Rata-rata semua kategori >1.2x rata-rata keseluruhan.
+1,Horeca — fresh-heavy,99% pelanggan Channel 1; Milk/Grocery/Detergents rendah.
+2,Retail — grocery & detergen heavy,"60% pelanggan Channel 2; Grocery/Detergents tinggi, Fresh rendah."

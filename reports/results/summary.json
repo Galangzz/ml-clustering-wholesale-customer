@@ -1,0 +1,90 @@
+{
+  "dataset_shape": [
+    440,
+    8
+  ],
+  "selected_variant": "raw",
+  "kmeans_best_k": 2,
+  "agglomerative_best_k": 2,
+  "dbscan_suitable": true,
+  "final_algorithm": "Agglomerative",
+  "final_n_clusters": 2,
+  "final_metrics": {
+    "n_clusters": 2,
+    "n_noise": 0,
+    "noise_ratio": 0.0,
+    "silhouette": 0.7924572758342273,
+    "davies_bouldin": 0.9086447273572084,
+    "calinski_harabasz": 105.44181523324131
+  },
+  "cluster_names": {
+    "0": "Pelanggan reguler \u2014 dominan Fresh & Frozen",
+    "1": "Pelanggan bernilai sangat tinggi (outlier)"
+  },
+  "raw_kmeans_alternative": [
+    {
+      "k": 3,
+      "n_clusters": 3,
+      "n_noise": 0,
+      "noise_ratio": 0.0,
+      "silhouette": 0.5482872649700601,
+      "davies_bouldin": 0.9279350629308419,
+      "calinski_harabasz": 140.1351833710643
+    },
+    {
+      "k": 4,
+      "n_clusters": 4,
+      "n_noise": 0,
+      "noise_ratio": 0.0,
+      "silhouette": 0.34847138657014315,
+      "davies_bouldin": 1.1474655776702944,
+      "calinski_harabasz": 145.8101114841731
+    }
+  ],
+  "robust_log1p_kmeans": {
+    "algorithm": "K-Means",
+    "variant": "log1p",
+    "k": 3,
+    "metrics": {
+      "n_clusters": 3,
+      "n_noise": 0,
+      "noise_ratio": 0.0,
+      "silhouette": 0.2582784274194209,
+      "davies_bouldin": 1.348236381325146,
+      "calinski_harabasz": 152.83724464077463
+    },
+    "external_metrics": {
+      "ari_channel": 0.3456403846077038,
+      "nmi_channel": 0.29680934144779375
+    },
+    "cluster_names": {
+      "0": "Pelanggan grosir volume tinggi",
+      "1": "Horeca \u2014 fresh-heavy",
+      "2": "Retail \u2014 grocery & detergen heavy"
+    },
+    "spend_share": [
+      {
+        "cluster": 0,
+        "n": 145,
+        "total_spend": 7724645.0,
+        "share": 0.5283795615445125,
+        "mean_total_spend": 53273.41379310345
+      },
+      {
+        "cluster": 1,
+        "n": 212,
+        "total_spend": 4469212.0,
+        "share": 0.3057021101952871,
+        "mean_total_spend": 21081.188679245282
+      },
+      {
+        "cluster": 2,
+        "n": 83,
+        "total_spend": 2425643.0,
+        "share": 0.16591832826020042,
+        "mean_total_spend": 29224.614457831325
+      }
+    ]
+  },
+  "duplicate_sensitivity": null
+}
